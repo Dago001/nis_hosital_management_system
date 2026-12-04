@@ -1768,35 +1768,35 @@
     </a>
 
     <!-- Full Clinical Advisory / Post Reader Modal -->
-    <div id="advisory-modal" style="z-index: 10050;" class="hidden fixed inset-0 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" onclick="if(event.target === this) closeAdvisoryPost()">
-        <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl shadow-2xl relative my-6 flex flex-col max-h-[88vh] overflow-hidden">
+    <div id="advisory-modal" style="z-index: 10050; position: fixed; inset: 0; padding: 16px; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(6px); align-items: center; justify-content: center;" class="hidden flex" onclick="if(event.target === this) closeAdvisoryPost()">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; width: 100%; max-width: 680px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45); position: relative;">
             <!-- Hero Image Banner -->
-            <div class="relative shrink-0" style="height: 220px; background: var(--midnight-green);">
-                <img id="advisory-img" src="" alt="Advisory Cover" class="w-full h-full object-cover object-top">
-                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(8,82,45,0.2) 0%, rgba(8,82,45,0.88) 100%);"></div>
-                <button type="button" onclick="closeAdvisoryPost()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center border-0 cursor-pointer transition" aria-label="Close post">
+            <div style="position: relative; height: 210px; flex-shrink: 0; background: var(--midnight-green); overflow: hidden;">
+                <img id="advisory-img" src="" alt="Advisory Cover" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;">
+                <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,82,45,0.22) 0%, rgba(5,56,30,0.92) 100%);"></div>
+                <button type="button" onclick="closeAdvisoryPost()" style="position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 9999px; background: rgba(0,0,0,0.55); color: #ffffff; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.25); cursor: pointer;" aria-label="Close post">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
-                <div class="absolute bottom-4 left-6 right-6 text-white">
-                    <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold mb-1.5" style="color: var(--btn-bg-color);">
-                        <span id="advisory-category" class="uppercase tracking-wider"></span>
+                <div style="position: absolute; bottom: 16px; left: 24px; right: 24px; color: #ffffff;">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; margin-bottom: 6px; color: var(--btn-bg-color);">
+                        <span id="advisory-category" style="text-transform: uppercase; letter-spacing: 0.08em;"></span>
                         <span>&bull;</span>
-                        <span id="advisory-author" style="color: rgba(255,255,255,0.9);"></span>
+                        <span id="advisory-author" style="color: rgba(255,255,255,0.92);"></span>
                         <span>&bull;</span>
                         <span id="advisory-date" style="color: rgba(255,255,255,0.85);"></span>
                     </div>
-                    <h3 id="advisory-title" class="hp-headline-sm m-0" style="color: #ffffff; font-size: 24px;"></h3>
+                    <h3 id="advisory-title" class="hp-headline-sm" style="margin: 0; color: #ffffff; font-size: 24px; line-height: 1.2;"></h3>
                 </div>
             </div>
 
             <!-- Scrollable Full Post Body -->
-            <div id="advisory-body" class="overflow-y-auto p-6 sm:p-8 text-sm text-slate-700 space-y-4 leading-relaxed flex-grow"></div>
+            <div id="advisory-body" style="overflow-y: auto; padding: 24px 28px; font-size: 14px; color: #334155; line-height: 1.75; flex: 1 1 auto;" class="space-y-4"></div>
 
             <!-- Modal Footer -->
-            <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-slate-50 border-t border-slate-200 shrink-0">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; flex-shrink: 0;">
                 <div id="advisory-extra-link"></div>
-                <div class="flex items-center gap-3 ml-auto">
-                    <button type="button" onclick="closeAdvisoryPost()" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-200 bg-transparent border border-slate-300 cursor-pointer transition">
+                <div style="display: flex; align-items: center; gap: 10px; margin-left: auto;">
+                    <button type="button" onclick="closeAdvisoryPost()" style="padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; color: #334155; background: #ffffff; border: 1px solid #cbd5e1; cursor: pointer;">
                         Close
                     </button>
                     <button type="button" onclick="closeAdvisoryPost(); document.getElementById('appointment-section')?.scrollIntoView({behavior:'smooth'});" class="hp-btn" style="padding: 9px 18px; font-size: 13px;">
