@@ -56,6 +56,12 @@
                 </p>
             </div>
 
+            <!-- Timeout Notice Banner -->
+            <div id="timeout-banner" class="hidden mb-5 bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-start gap-2.5">
+                <i data-lucide="clock" class="text-amber-600 shrink-0 mt-0.5 w-4 h-4"></i>
+                <span class="text-xs text-amber-800 font-medium">You were automatically logged out after 20 minutes of inactivity. Please sign in again.</span>
+            </div>
+
             <!-- Error Banner -->
             <div id="error-banner" class="hidden mb-5 bg-red-550/10 border border-red-200 rounded-xl p-3 flex items-start gap-2.5">
                 <i data-lucide="alert-circle" class="text-red-655 shrink-0 mt-0.5 w-4 h-4"></i>
@@ -82,8 +88,15 @@
                         </label>
                         <div class="relative">
                             <input type="password" id="password" required placeholder="••••••••••••"
-                                   class="w-full bg-slate-50/65 border border-slate-200 rounded-xl py-3 pl-10 pr-4 text-slate-800 text-xs placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-nigGreen-600 focus:bg-white transition-all">
+                                   style="padding-right: 42px;"
+                                   class="w-full bg-slate-50/65 border border-slate-200 rounded-xl py-3 pl-10 text-slate-800 text-xs placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-nigGreen-600 focus:bg-white transition-all">
                             <i data-lucide="lock" class="absolute left-3.5 top-1/2 transform -translate-y-1/2 text-slate-450 w-4 h-4"></i>
+                            <button type="button" id="toggle-password-btn" onclick="togglePasswordVisibility()"
+                                    style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: transparent; border: none; padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;"
+                                    class="text-slate-400 hover:text-slate-700 transition"
+                                    aria-label="Show password" title="Show / Hide Password">
+                                <i id="toggle-password-icon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -192,6 +205,7 @@
                 } else {
                     localStorage.setItem('nis_hms_token', data.access_token);
                     localStorage.setItem('nis_hms_user', JSON.stringify(data.user));
+                    localStorage.setItem('nis_last_activity', String(Date.now()));
                     window.location.href = '/dashboard';
                 }
             } catch (err) {
@@ -203,7 +217,22 @@
             }
         }
 
+        function togglePasswordVisibility() {
+            const input = document.getElementById('password');
+            const btn = document.getElementById('toggle-password-btn');
+            if (!input || !btn) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+            btn.innerHTML = `<i id="toggle-password-icon" data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+            if (window.lucide) lucide.createIcons();
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('timeout') === '1') {
+                document.getElementById('timeout-banner')?.classList.remove('hidden');
+            }
             const token = localStorage.getItem('nis_hms_token');
             if (token) {
                 window.location.href = '/dashboard';

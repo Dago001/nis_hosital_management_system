@@ -585,6 +585,72 @@
             }
         }
 
+        // =====================================================================
+        // 20-MINUTE INACTIVITY AUTO-LOGOUT (Synced across tabs)
+        // =====================================================================
+        (function initInactivityAutoLogout() {
+            const INACTIVITY_LIMIT_MS = 20 * 60 * 1000; // 20 minutes
+            const ACTIVITY_KEY = 'nis_last_activity';
+            let lastWrite = 0;
+            let loggingOut = false;
+
+            async function performTimeoutLogout() {
+                if (loggingOut) return;
+                loggingOut = true;
+                try {
+                    const tok = localStorage.getItem('nis_hms_token');
+                    if (tok) {
+                        await fetch(`${window.api.baseUrl}/logout`, {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': `Bearer ${tok}`,
+                                'Accept': 'application/json'
+                            }
+                        });
+                    }
+                } catch (_) {}
+                localStorage.removeItem('nis_hms_token');
+                localStorage.removeItem('nis_hms_user');
+                localStorage.removeItem(ACTIVITY_KEY);
+                window.location.href = '/login?timeout=1';
+            }
+
+            function recordActivity() {
+                const now = Date.now();
+                if (now - lastWrite < 5000) return; // throttle writes to every 5s
+                lastWrite = now;
+                localStorage.setItem(ACTIVITY_KEY, String(now));
+            }
+
+            function checkInactivity() {
+                const stored = parseInt(localStorage.getItem(ACTIVITY_KEY) || '0', 10);
+                if (!stored) {
+                    localStorage.setItem(ACTIVITY_KEY, String(Date.now()));
+                    return;
+                }
+                if (Date.now() - stored >= INACTIVITY_LIMIT_MS) {
+                    performTimeoutLogout();
+                }
+            }
+
+            // Immediate check on page load (handles returning to an idle tab)
+            checkInactivity();
+
+            ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'click'].forEach(evt => {
+                window.addEventListener(evt, recordActivity, { passive: true });
+            });
+
+            // Sync logout across tabs if another tab cleared the token
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'nis_hms_token' && !e.newValue) {
+                    window.location.href = '/login?timeout=1';
+                }
+            });
+
+            // Poll every 15 seconds for inactivity expiry
+            setInterval(checkInactivity, 15000);
+        })();
+
         // Trigger setups on load
         document.addEventListener('DOMContentLoaded', () => {
             updateUIForUser();
