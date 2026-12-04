@@ -100,7 +100,7 @@
                 Questions & Assistance
             </h2>
             <p>
-                For technical questions regarding web security headers or cookie practices, contact the <strong>NIS Medical Directorate ICT & Systems Administration Unit</strong> at <span class="font-mono text-emerald-600">ict@nishms.gov.ng</span>.
+                For technical questions regarding web security headers or cookie practices, contact the <strong>NIS Medical Services ICT & Systems Administration Unit</strong> at <span class="font-mono text-emerald-600">ict@nishms.gov.ng</span>.
             </p>
         </section>
     </div>

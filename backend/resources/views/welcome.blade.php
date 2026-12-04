@@ -1076,7 +1076,7 @@
                 <img src="/images/nis_logo.jpg" alt="NIS Hospital Crest" onerror="this.src='/favicon.svg'">
                 <div>
                     <span class="hp-logo-text">NIS HOSPITAL</span>
-                    <span class="hp-logo-sub">Medical Directorate</span>
+                    <span class="hp-logo-sub">Medical Services</span>
                 </div>
             </a>
 
@@ -1254,7 +1254,7 @@
                         <p class="hp-subtitle mb-2">About Us</p>
                         <h2 class="hp-headline-md mb-4">Experienced Nigerian Medical Professionals</h2>
                         <p class="text-sm sm:text-base leading-relaxed">
-                            The Nigeria Immigration Service Hospital Medical Directorate brings together senior consultants, resident doctors, certified nurses, laboratory scientists, and clinical pharmacists in a unified federal healthcare center.
+                            The Nigeria Immigration Service Hospital Medical Services brings together senior consultants, resident doctors, certified nurses, laboratory scientists, and clinical pharmacists in a unified federal healthcare center.
                         </p>
 
                         <!-- Interactive Healpoint Tab Switcher -->
@@ -1482,7 +1482,7 @@
                 <div class="hp-container">
                     <div class="text-center max-w-2xl mx-auto" data-reveal="bottom">
                         <p class="hp-subtitle mb-2">News &amp; Clinical Advisories</p>
-                        <h2 class="hp-headline-md">Latest From NIS Medical Directorate</h2>
+                        <h2 class="hp-headline-md">Latest From NIS Medical Services</h2>
                     </div>
 
                     <div class="hp-blog-grid">

@@ -15,7 +15,7 @@
             </span>
             <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Privacy Policy</h1>
             <p class="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
-                Nigeria Immigration Service Hospital Medical Services Directorate — Protecting your clinical, personal, and administrative data under the Nigeria Data Protection Act (NDPA) and NDPR regulations.
+                Nigeria Immigration Service Hospital Medical Services — Protecting your clinical, personal, and administrative data under the Nigeria Data Protection Act (NDPA) and NDPR regulations.
             </p>
             <p class="text-[10px] text-slate-300 font-mono">Last Updated: October 2026 | Effective Date: Continuous</p>
         </div>
@@ -30,7 +30,7 @@
                 Introduction & Statutory Authority
             </h2>
             <p>
-                The <strong>Nigeria Immigration Service Hospital Medical Services Directorate</strong> ("NIS Hospital", "we", "our", or "the Hospital") is committed to protecting the privacy, dignity, and personal health data of NIS personnel, their accredited dependents, and civilian patients receiving care at our medical formations across Nigeria.
+                The <strong>Nigeria Immigration Service Hospital Medical Services</strong> ("NIS Hospital", "we", "our", or "the Hospital") is committed to protecting the privacy, dignity, and personal health data of NIS personnel, their accredited dependents, and civilian patients receiving care at our medical formations across Nigeria.
             </p>
             <p>
                 This policy governs the collection, storage, transfer, and processing of all Personally Identifiable Information (PII) and Protected Health Information (PHI) within the NIS Hospital Management System (NIS-HMS).
@@ -113,7 +113,7 @@
             </h2>
             <p>For inquiries, records verification, or privacy concerns, contact:</p>
             <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 text-slate-800 dark:text-slate-200">
-                <p class="font-bold text-emerald-800 dark:text-emerald-400">Medical Directorate Data Compliance Unit</p>
+                <p class="font-bold text-emerald-800 dark:text-emerald-400">Medical Services Data Compliance Unit</p>
                 <p>Nigeria Immigration Service Headquarters, Sauka, Airport Road, Abuja, FCT.</p>
                 <p class="mt-1">Email: <span class="font-mono text-emerald-700 dark:text-emerald-300">privacy@nishms.gov.ng</span> | Phone: +234 (0) 9-234-5678</p>
             </div>

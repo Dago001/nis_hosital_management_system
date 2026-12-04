@@ -533,7 +533,7 @@
                 <img src="/images/nis_logo.jpg" alt="NIS Hospital Crest" onerror="this.src='/favicon.svg'">
                 <div>
                     <span class="hp-logo-text">NIS HOSPITAL</span>
-                    <span class="hp-logo-sub">Medical Directorate</span>
+                    <span class="hp-logo-sub">Medical Services</span>
                 </div>
             </a>
 
@@ -712,7 +712,7 @@
                     <p class="hp-subtitle mb-2">Clinical Governance</p>
                     <h2 class="hp-headline-md mb-4">Integrated Federal Healthcare Infrastructure</h2>
                     <p class="text-sm sm:text-base leading-relaxed mb-6">
-                        Operating under the Medical Directorate of the Nigeria Immigration Service, our Sauka Headquarters complex and regional medical formations provide seamless continuity of care — from primary triage to tertiary hospital referrals across Nigeria.
+                        Operating under the Medical Services of the Nigeria Immigration Service, our Sauka Headquarters complex and regional medical formations provide seamless continuity of care — from primary triage to tertiary hospital referrals across Nigeria.
                     </p>
 
                     <div class="hp-check-grid mb-7">
