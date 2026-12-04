@@ -502,6 +502,40 @@
             100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
         }
 
+        /* ── NHIS POWERED SLOW-BREATHING APPROVAL BADGE ────────────────────── */
+        .hp-nhis-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            background-color: var(--btn-bg-color);
+            color: var(--ming);
+            font-family: var(--ff-oswald);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            animation: hp-nhis-breathe 3.6s ease-in-out infinite;
+            user-select: none;
+            cursor: default;
+        }
+        @keyframes hp-nhis-breathe {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(103, 243, 103, 0.45), 0 4px 16px rgba(103, 243, 103, 0.28);
+                filter: brightness(1);
+            }
+            50% {
+                transform: scale(1.06);
+                box-shadow: 0 0 0 12px rgba(103, 243, 103, 0), 0 8px 30px rgba(103, 243, 103, 0.65);
+                filter: brightness(1.08);
+            }
+        }
+
         /* ── 5. SERVICES SECTION (4-COLUMN CARDS) ──────────────────────────── */
         .hp-section {
             padding-block: 88px;
@@ -1084,18 +1118,19 @@
                 <ul class="hp-nav-list">
                     <li><a href="#home" class="hp-nav-link">Home</a></li>
                     <li><a href="#services" class="hp-nav-link">Services</a></li>
-                    <li><a href="#about-us" class="hp-nav-link">About</a></li>
+                    <li><a href="/about" class="hp-nav-link">About</a></li>
                     <li><a href="#doctors" class="hp-nav-link">Specialists</a></li>
                     <li><a href="#appointment-section" class="hp-nav-link">Appointments</a></li>
                     <li><a href="#contact" class="hp-nav-link">Contact</a></li>
+                    <li><a href="/login" id="portal-btn" class="hp-nav-link">Staff Portal</a></li>
                 </ul>
             </nav>
 
             <div class="hp-header-actions">
-                <a href="/login" id="portal-btn" class="hp-btn">
-                    <i data-lucide="lock" class="w-4 h-4"></i>
-                    <span>Access Portal</span>
-                </a>
+                <div class="hp-nhis-badge" role="status" title="NHIS Approved Healthcare Facility" aria-label="NHIS Powered — NHIS Approved Facility">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span>NHIS POWERED</span>
+                </div>
                 <button type="button" class="hp-menu-btn" id="hp-nav-open" aria-label="Open navigation menu">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
@@ -1889,7 +1924,7 @@
             const token = localStorage.getItem('nis_hms_token');
             const btn = document.getElementById('portal-btn');
             if (token && btn) {
-                btn.innerHTML = `<i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Go to Dashboard</span>`;
+                btn.textContent = 'Dashboard';
                 btn.href = '/dashboard';
             }
         }
