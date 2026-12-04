@@ -1531,9 +1531,9 @@
                             <p class="hp-blog-text text-sm leading-relaxed mb-5">
                                 Enhanced resuscitation bays and direct digital ward admissions now ensure faster stabilization for critical patients at Sauka HQ.
                             </p>
-                            <a href="/services" class="hp-blog-link text-sm font-bold inline-flex items-center gap-1.5" style="color: var(--midnight-green); text-decoration:none;">
+                            <button type="button" onclick="openAdvisoryPost('emergency')" class="hp-blog-link text-sm font-bold inline-flex items-center gap-1.5 bg-transparent border-0 p-0 cursor-pointer" style="color: var(--midnight-green);">
                                 Read More <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </a>
+                            </button>
                         </article>
 
                         <article class="hp-blog-card" style="background-image: url('https://images.unsplash.com/photo-1536064479547-7ee40b74b807?auto=format&fit=crop&w=900&q=80');" data-reveal="bottom">
@@ -1546,9 +1546,9 @@
                             <p class="hp-blog-text text-sm leading-relaxed mb-5">
                                 NIS officers can now register their spouse and up to three children in a single streamlined visit with instant NIS/DEP hospital codes.
                             </p>
-                            <a href="/about" class="hp-blog-link text-sm font-bold inline-flex items-center gap-1.5" style="color: var(--midnight-green); text-decoration:none;">
+                            <button type="button" onclick="openAdvisoryPost('dependants')" class="hp-blog-link text-sm font-bold inline-flex items-center gap-1.5 bg-transparent border-0 p-0 cursor-pointer" style="color: var(--midnight-green);">
                                 Read More <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </a>
+                            </button>
                         </article>
 
                         <article class="hp-blog-card" style="background-image: url('https://images.unsplash.com/photo-1691139601099-932c01ec198b?auto=format&fit=crop&w=900&q=80');" data-reveal="bottom">
@@ -1561,9 +1561,9 @@
                             <p class="hp-blog-text text-sm leading-relaxed mb-5">
                                 Learn how role-based access control and encrypted clinical workflows keep your laboratory, radiology, and consultation records private.
                             </p>
-                            <a href="/privacy-policy" class="hp-blog-link text-sm font-bold inline-flex items-center gap-1.5" style="color: var(--midnight-green); text-decoration:none;">
-                                Read Policy <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </a>
+                            <button type="button" onclick="openAdvisoryPost('ndpa')" class="hp-blog-link text-sm font-bold inline-flex items-center gap-1.5 bg-transparent border-0 p-0 cursor-pointer" style="color: var(--midnight-green);">
+                                Read More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
                         </article>
                     </div>
                 </div>
@@ -1767,6 +1767,47 @@
         <i data-lucide="chevron-up" class="w-5 h-5"></i>
     </a>
 
+    <!-- Full Clinical Advisory / Post Reader Modal -->
+    <div id="advisory-modal" class="hidden fixed inset-0 z-[1050] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" onclick="if(event.target === this) closeAdvisoryPost()">
+        <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl shadow-2xl relative my-6 flex flex-col max-h-[88vh] overflow-hidden">
+            <!-- Hero Image Banner -->
+            <div class="relative shrink-0" style="height: 220px; background: var(--midnight-green);">
+                <img id="advisory-img" src="" alt="Advisory Cover" class="w-full h-full object-cover object-top">
+                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(8,82,45,0.2) 0%, rgba(8,82,45,0.88) 100%);"></div>
+                <button type="button" onclick="closeAdvisoryPost()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center border-0 cursor-pointer transition" aria-label="Close post">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="absolute bottom-4 left-6 right-6 text-white">
+                    <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold mb-1.5" style="color: var(--btn-bg-color);">
+                        <span id="advisory-category" class="uppercase tracking-wider"></span>
+                        <span>&bull;</span>
+                        <span id="advisory-author" style="color: rgba(255,255,255,0.9);"></span>
+                        <span>&bull;</span>
+                        <span id="advisory-date" style="color: rgba(255,255,255,0.85);"></span>
+                    </div>
+                    <h3 id="advisory-title" class="hp-headline-sm m-0" style="color: #ffffff; font-size: 24px;"></h3>
+                </div>
+            </div>
+
+            <!-- Scrollable Full Post Body -->
+            <div id="advisory-body" class="overflow-y-auto p-6 sm:p-8 text-sm text-slate-700 space-y-4 leading-relaxed flex-grow"></div>
+
+            <!-- Modal Footer -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-slate-50 border-t border-slate-200 shrink-0">
+                <div id="advisory-extra-link"></div>
+                <div class="flex items-center gap-3 ml-auto">
+                    <button type="button" onclick="closeAdvisoryPost()" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-200 bg-transparent border border-slate-300 cursor-pointer transition">
+                        Close
+                    </button>
+                    <button type="button" onclick="closeAdvisoryPost(); document.getElementById('appointment-section')?.scrollIntoView({behavior:'smooth'});" class="hp-btn" style="padding: 9px 18px; font-size: 13px;">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        <span>Book Appointment</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Patient Data Consent Modal -->
     <div id="consent-modal" class="hidden fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
         <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 w-full max-w-lg shadow-2xl relative my-8 flex flex-col max-h-[85vh]">
@@ -1900,7 +1941,95 @@
             }
         }
 
-        // 7. Consent Modal, Cookie Banner & Auth Session
+        // 7. Full Clinical Advisory Post Reader Modal
+        const advisoryPosts = {
+            emergency: {
+                title: '24/7 Surgical & Emergency Triage Upgrades',
+                category: 'Emergency & Trauma',
+                author: 'Medical Admin',
+                date: 'October 2026',
+                image: 'https://images.unsplash.com/photo-1769072610024-5b8a50f05c73?auto=format&fit=crop&w=1000&q=80',
+                extraLink: '<a href="/services" class="text-xs font-bold underline" style="color: var(--midnight-green);">Explore All Clinical Services &rarr;</a>',
+                body: `
+                    <p>The Nigeria Immigration Service Hospital at Sauka Headquarters has completed a major modernization of its Accident &amp; Emergency (A&amp;E) and Surgical Triage wing to deliver faster stabilization for critical patients.</p>
+                    <p><strong>Key Enhancements Now Live:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Dedicated Resuscitation &amp; Acute Triage Bays:</strong> Immediate vital-sign monitoring, oxygen delivery, and trauma stabilization upon arrival without administrative bottlenecks.</li>
+                        <li><strong>Direct Digital Ward Admissions:</strong> Emergency physicians and ward managers can now admit stabilized patients directly into available Inpatient Department (IPD) beds with real-time bed occupancy tracking.</li>
+                        <li><strong>24/7 On-Call Surgical &amp; Specialist Coverage:</strong> Board-certified Nigerian surgeons, medical officers, and trauma nurses remain on active duty round the clock, including weekends and public holidays.</li>
+                        <li><strong>Coordinated Tertiary Referrals:</strong> Seamless electronic referrals to major Federal Medical Centres and University Teaching Hospitals across Nigeria when specialized tertiary escalation is required.</li>
+                    </ul>
+                    <p>For urgent medical emergencies, proceed directly to the Sauka HQ Emergency Entrance or call our 24/7 Emergency Hotline on <strong>+234 (0) 9-234-5678</strong>.</p>
+                `
+            },
+            dependants: {
+                title: 'Streamlined Officer & Dependant Registration',
+                category: 'Family Care & Records',
+                author: 'Medical Records Unit',
+                date: 'October 2026',
+                image: 'https://images.unsplash.com/photo-1536064479547-7ee40b74b807?auto=format&fit=crop&w=1000&q=80',
+                extraLink: '<a href="/about" class="text-xs font-bold underline" style="color: var(--midnight-green);">Read About NIS Medical Services &rarr;</a>',
+                body: `
+                    <p>To make healthcare enrollment faster and more convenient for Nigeria Immigration Service families, the Medical Records Unit has launched an upgraded multi-dependant registration workflow under our NHIS-approved platform.</p>
+                    <p><strong>How Officer &amp; Dependant Registration Works:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Single Sponsor Lookup:</strong> Front Desk officers verify the serving NIS officer using their Immigration Service Number, automatically linking contact and sponsor records.</li>
+                        <li><strong>Up to 4 Accredited Dependants:</strong> Each sponsor officer is eligible to register <strong>one spouse (Wife)</strong> and up to <strong>three children</strong> under their NHIS-powered family medical coverage.</li>
+                        <li><strong>Instant Unique Hospital Codes:</strong> Every registered dependant is immediately issued a unique <code>NIS/DEP/XXXXX</code> hospital file number for rapid check-in at outpatient clinics, pathology labs, and pharmacy dispensaries.</li>
+                        <li><strong>Zero Repeat Paperwork:</strong> Once enrolled, family members can book outpatient consultations online or walk in directly for triage using their hospital code.</li>
+                    </ul>
+                    <p>Visit the Front Desk Medical Records Office at NIS Headquarters, Sauka, Abuja with your Service Number to complete or update your family registration.</p>
+                `
+            },
+            ndpa: {
+                title: 'NDPA Privacy & Patient Record Protection',
+                category: 'Data Compliance & Security',
+                author: 'Data Protection Office',
+                date: 'October 2026',
+                image: 'https://images.unsplash.com/photo-1691139601099-932c01ec198b?auto=format&fit=crop&w=1000&q=80',
+                extraLink: '<a href="/privacy-policy" class="text-xs font-bold underline" style="color: var(--midnight-green);">Read Complete Privacy Policy &rarr;</a>',
+                body: `
+                    <p>Patient confidentiality is a foundational pillar of NIS Medical Services. Our Electronic Medical Record (EMR) system is engineered from the ground up to comply with the <strong>Nigeria Data Protection Act (NDPA)</strong> and federal healthcare privacy regulations.</p>
+                    <p><strong>How Your Health Information Is Safeguarded:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Strict Role-Based Access Control (RBAC):</strong> Only authorized clinical personnel directly involved in your care (your assigned physician, nursing triage team, laboratory scientist, or dispensing pharmacist) can access relevant medical records. Non-clinical departments are strictly blocked from viewing patient health data.</li>
+                        <li><strong>Immutable Clinical Audit Trail:</strong> Every record lookup, diagnostic upload, prescription, and billing transaction is permanently logged with timestamp and user accountability.</li>
+                        <li><strong>Encrypted Sessions &amp; Token Expiration:</strong> All staff sessions use secure bearer tokens with automatic expiry and optional Multi-Factor Authentication (MFA).</li>
+                        <li><strong>Informed Patient Consent:</strong> Patients review and accept our Data Consent &amp; Processing Policy before booking outpatient appointments or authorizing inter-facility referrals.</li>
+                    </ul>
+                    <p>For privacy inquiries or records requests, contact our Data Compliance Unit at <strong>medical@immigration.gov.ng</strong>.</p>
+                `
+            }
+        };
+
+        function openAdvisoryPost(key) {
+            const post = advisoryPosts[key];
+            if (!post) return;
+            document.getElementById('advisory-img').src = post.image;
+            document.getElementById('advisory-category').textContent = post.category;
+            document.getElementById('advisory-author').textContent = post.author;
+            document.getElementById('advisory-date').textContent = post.date;
+            document.getElementById('advisory-title').textContent = post.title;
+            document.getElementById('advisory-body').innerHTML = post.body;
+            document.getElementById('advisory-extra-link').innerHTML = post.extraLink || '';
+            document.getElementById('advisory-modal').classList.remove('hidden');
+            document.body.classList.add('nav-active');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeAdvisoryPost() {
+            document.getElementById('advisory-modal')?.classList.add('hidden');
+            document.body.classList.remove('nav-active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAdvisoryPost();
+                closeConsentModal();
+            }
+        });
+
+        // 8. Consent Modal, Cookie Banner & Auth Session
         function openConsentModal() { document.getElementById('consent-modal')?.classList.remove('hidden'); }
         function closeConsentModal() { document.getElementById('consent-modal')?.classList.add('hidden'); }
         function acceptConsentPolicy() {
