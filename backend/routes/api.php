@@ -25,6 +25,7 @@ Route::get('/chat/messages', [SupportChatController::class, 'getVisitorMessages'
 Route::post('/chat/send', [SupportChatController::class, 'sendVisitorMessage'])->middleware('throttle:60,1');
 Route::get('/external/sync-patients', [SettingController::class, 'syncPatients']);
 Route::post('/chatbot', [App\Http\Controllers\Api\ChatbotController::class, 'chat'])->middleware('throttle:60,1');
+Route::get('/medical-team', [App\Http\Controllers\Api\MedicalTeamController::class, 'publicIndex']);
 
 // Protected routes
 Route::middleware(['auth:sanctum', 'audit'])->group(function () {
@@ -169,5 +170,12 @@ Route::middleware(['auth:sanctum', 'audit'])->group(function () {
     Route::post('/settings', [SettingController::class, 'update'])->middleware('role_or_permission:manage_settings');
     Route::post('/settings/test-fetch', [SettingController::class, 'fetchExternalData'])->middleware('role_or_permission:manage_settings');
     Route::post('/settings/test-webhook', [SettingController::class, 'triggerWebhook'])->middleware('role_or_permission:manage_settings');
+
+    // Landing Page Medical Team Management (Doctors & Healthcare Workers)
+    Route::get('/admin/medical-team', [App\Http\Controllers\Api\MedicalTeamController::class, 'index'])->middleware('role_or_permission:manage_settings');
+    Route::post('/admin/medical-team', [App\Http\Controllers\Api\MedicalTeamController::class, 'store'])->middleware('role_or_permission:manage_settings');
+    Route::post('/admin/medical-team/{id}', [App\Http\Controllers\Api\MedicalTeamController::class, 'update'])->middleware('role_or_permission:manage_settings');
+    Route::put('/admin/medical-team/{id}', [App\Http\Controllers\Api\MedicalTeamController::class, 'update'])->middleware('role_or_permission:manage_settings');
+    Route::delete('/admin/medical-team/{id}', [App\Http\Controllers\Api\MedicalTeamController::class, 'destroy'])->middleware('role_or_permission:manage_settings');
 });
 

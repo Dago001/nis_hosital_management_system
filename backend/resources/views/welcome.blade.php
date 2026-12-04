@@ -1445,7 +1445,11 @@
                 </div>
             </section>
 
-            <!-- 6. MEET OUR NIGERIAN MEDICAL TEAM (VERIFIED UNSPLASH PORTRAITS) -->
+            <!-- 6. MEET OUR NIGERIAN MEDICAL TEAM (DYNAMIC FROM BACKEND SETTINGS) -->
+            @php
+                $medicalTeamMembers = \App\Models\MedicalTeamMember::active()->ordered()->get();
+            @endphp
+            @if($medicalTeamMembers->count() > 0)
             <section class="hp-section" id="medical-team" aria-label="Medical Team">
                 <div class="hp-container">
                     <div class="text-center max-w-2xl mx-auto" data-reveal="bottom">
@@ -1454,56 +1458,24 @@
                     </div>
 
                     <div class="hp-team-grid">
+                        @foreach($medicalTeamMembers as $member)
                         <div class="hp-doc-card" data-reveal="bottom">
                             <div class="hp-doc-photo">
-                                <img src="https://images.unsplash.com/photo-1769072610024-5b8a50f05c73?auto=format&fit=crop&w=800&q=80"
-                                     alt="Nigerian Male Surgeon in Blue Scrubs">
+                                <img src="{{ $member->photo_url ?: '/images/nis_logo.jpg' }}"
+                                     onerror="this.src='/images/nis_logo.jpg'"
+                                     alt="{{ $member->name }}">
                             </div>
                             <div class="p-5">
-                                <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--ming);">Chief Surgical Officer</span>
-                                <h3 class="hp-headline-sm mt-1 mb-1" style="font-size:20px;">Dr. Chinedu Okafor</h3>
-                                <p class="text-xs m-0">General &amp; Minimal Access Surgery Unit</p>
+                                <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--ming);">{{ $member->title }}</span>
+                                <h3 class="hp-headline-sm mt-1 mb-1" style="font-size:20px;">{{ $member->name }}</h3>
+                                <p class="text-xs m-0">{{ $member->department }}</p>
                             </div>
                         </div>
-
-                        <div class="hp-doc-card" data-reveal="bottom">
-                            <div class="hp-doc-photo">
-                                <img src="https://images.unsplash.com/photo-1643297654416-05795d62e39c?auto=format&fit=crop&w=800&q=80"
-                                     alt="Nigerian Female Consultant Physician">
-                            </div>
-                            <div class="p-5">
-                                <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--ming);">Senior Consultant</span>
-                                <h3 class="hp-headline-sm mt-1 mb-1" style="font-size:20px;">Dr. Amina Bello</h3>
-                                <p class="text-xs m-0">Internal Medicine &amp; Outpatient Services</p>
-                            </div>
-                        </div>
-
-                        <div class="hp-doc-card" data-reveal="bottom">
-                            <div class="hp-doc-photo">
-                                <img src="https://images.unsplash.com/photo-1672655412906-8e10ba6ee373?auto=format&fit=crop&w=800&q=80"
-                                     alt="African ENT Specialist Physician">
-                            </div>
-                            <div class="p-5">
-                                <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--ming);">Specialist Physician</span>
-                                <h3 class="hp-headline-sm mt-1 mb-1" style="font-size:20px;">Dr. Tunde Adeyemi</h3>
-                                <p class="text-xs m-0">ENT, Diagnostics &amp; Clinical Assessment</p>
-                            </div>
-                        </div>
-
-                        <div class="hp-doc-card" data-reveal="bottom">
-                            <div class="hp-doc-photo">
-                                <img src="https://images.unsplash.com/photo-1691139601099-932c01ec198b?auto=format&fit=crop&w=800&q=80"
-                                     alt="Nigerian Senior Nurse in Blue Scrubs">
-                            </div>
-                            <div class="p-5">
-                                <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--ming);">Chief Nursing Officer</span>
-                                <h3 class="hp-headline-sm mt-1 mb-1" style="font-size:20px;">Matron Ngozi Eze</h3>
-                                <p class="text-xs m-0">Emergency Triage &amp; Inpatient Ward Care</p>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
             </section>
+            @endif
 
             <!-- 7. HEALTH UPDATES & ADVISORIES (HEALPOINT CURTAIN-REVEAL BLOG CARDS) -->
             <section class="hp-section hp-blog" id="blog" aria-label="Health Advisories">
