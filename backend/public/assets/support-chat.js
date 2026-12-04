@@ -12,7 +12,7 @@
             <!-- Header -->
             <div class="bg-[#006633] text-white px-4 py-3.5 flex items-center justify-between shadow-sm">
                 <div class="flex items-center gap-2">
-                    <img src="/assets/nis_logo-R4erN-9J.jpg" alt="Logo" class="h-6 w-6 object-contain rounded bg-white p-0.5">
+                    <img src="/images/nis_logo.jpg" alt="Logo" class="h-6 w-6 object-contain rounded bg-white p-0.5">
                     <div>
                         <h4 class="text-xs font-extrabold tracking-tight">NIS Support Desk</h4>
                         <div class="flex items-center gap-1 mt-0.5">

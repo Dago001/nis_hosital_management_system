@@ -40,7 +40,7 @@ class MedicalTeamController extends Controller
             'title' => 'required|string|max:160',
             'department' => 'required|string|max:200',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
-            'photo_url' => 'nullable|string|max:1000',
+            'photo_url' => ['nullable', 'string', 'max:1000', 'regex:/^(https:\/\/.+|\/images\/[A-Za-z0-9_\-\/\.]+)$/'],
             'display_order' => 'nullable|integer|min:0|max:999',
             'is_active' => 'nullable',
         ]);
@@ -80,7 +80,7 @@ class MedicalTeamController extends Controller
             'title' => 'required|string|max:160',
             'department' => 'required|string|max:200',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
-            'photo_url' => 'nullable|string|max:1000',
+            'photo_url' => ['nullable', 'string', 'max:1000', 'regex:/^(https:\/\/.+|\/images\/[A-Za-z0-9_\-\/\.]+)$/'],
             'display_order' => 'nullable|integer|min:0|max:999',
             'is_active' => 'nullable',
         ]);

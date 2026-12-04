@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use App\Models\User;
 use App\Http\Resources\UserResource;
 use App\Services\MfaService;
@@ -26,13 +29,30 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
+        // Per-account + IP brute-force lockout (5 failed attempts -> 15 min lock)
+        $throttleKey = 'login:' . Str::lower((string) $request->email) . '|' . $request->ip();
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            Log::warning('Account login temporarily locked due to repeated failed attempts', [
+                'email' => Str::lower((string) $request->email),
+                'ip' => $request->ip(),
+                'retry_after' => $seconds,
+            ]);
+            return response()->json([
+                'message' => "Too many failed login attempts. Please try again in {$seconds} seconds.",
+            ], 429);
+        }
+
         $user = User::where('email', $request->email)->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
+            RateLimiter::hit($throttleKey, 900);
             return response()->json([
                 'message' => 'The provided credentials do not match our records.'
             ], 422);
         }
+
+        RateLimiter::clear($throttleKey);
 
         if ($user->status !== 'active') {
             return response()->json([

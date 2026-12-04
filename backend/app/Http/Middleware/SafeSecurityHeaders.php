@@ -17,12 +17,23 @@ class SafeSecurityHeaders
     {
         $response = $next($request);
 
+        // Strip server fingerprinting headers
+        $response->headers->remove('X-Powered-By');
+        $response->headers->remove('Server');
+
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN'); // Anti-clickjacking
         $response->headers->set('X-XSS-Protection', '1; mode=block'); // Legacy anti-xss
         $response->headers->set('X-Content-Type-Options', 'nosniff'); // Anti mime-sniffing
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('X-Permitted-Cross-Domain-Policies', 'none');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
+        $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
+
+        // Prevent shared workstation browsers from caching API responses containing PHI
+        if ($request->is('api/*')) {
+            $response->headers->set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+            $response->headers->set('Pragma', 'no-cache');
+        }
 
         // HSTS only over HTTPS so it never breaks plain-HTTP local/dev access.
         if ($request->isSecure()) {

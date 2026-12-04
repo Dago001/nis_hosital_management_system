@@ -1768,7 +1768,7 @@
     </a>
 
     <!-- Full Clinical Advisory / Post Reader Modal -->
-    <div id="advisory-modal" class="hidden fixed inset-0 z-[1050] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" onclick="if(event.target === this) closeAdvisoryPost()">
+    <div id="advisory-modal" style="z-index: 10050;" class="hidden fixed inset-0 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" onclick="if(event.target === this) closeAdvisoryPost()">
         <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl shadow-2xl relative my-6 flex flex-col max-h-[88vh] overflow-hidden">
             <!-- Hero Image Banner -->
             <div class="relative shrink-0" style="height: 220px; background: var(--midnight-green);">
@@ -1809,7 +1809,7 @@
     </div>
 
     <!-- Patient Data Consent Modal -->
-    <div id="consent-modal" class="hidden fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div id="consent-modal" style="z-index: 10060;" class="hidden fixed inset-0 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
         <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 w-full max-w-lg shadow-2xl relative my-8 flex flex-col max-h-[85vh]">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2.5" style="color: var(--midnight-green);">

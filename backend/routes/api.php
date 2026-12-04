@@ -21,11 +21,11 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10
 Route::post('/verify-mfa', [AuthController::class, 'verifyMfa'])->middleware('throttle:10,1');
 Route::post('/appointments/request', [AppointmentController::class, 'requestAppointment'])->middleware('throttle:30,1');
 Route::post('/chat/session/init', [SupportChatController::class, 'initSession'])->middleware('throttle:30,1');
-Route::get('/chat/messages', [SupportChatController::class, 'getVisitorMessages']);
+Route::get('/chat/messages', [SupportChatController::class, 'getVisitorMessages'])->middleware('throttle:60,1');
 Route::post('/chat/send', [SupportChatController::class, 'sendVisitorMessage'])->middleware('throttle:60,1');
-Route::get('/external/sync-patients', [SettingController::class, 'syncPatients']);
+Route::get('/external/sync-patients', [SettingController::class, 'syncPatients'])->middleware('throttle:30,1');
 Route::post('/chatbot', [App\Http\Controllers\Api\ChatbotController::class, 'chat'])->middleware('throttle:60,1');
-Route::get('/medical-team', [App\Http\Controllers\Api\MedicalTeamController::class, 'publicIndex']);
+Route::get('/medical-team', [App\Http\Controllers\Api\MedicalTeamController::class, 'publicIndex'])->middleware('throttle:120,1');
 
 // Protected routes
 Route::middleware(['auth:sanctum', 'audit'])->group(function () {
