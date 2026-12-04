@@ -83,6 +83,15 @@
                 </div>
             </div>
 
+            <!-- NHIS 90% Coverage / 10% Co-Pay Toggle -->
+            <div id="nhis-copay-box" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50">
+                <label class="flex items-center gap-2.5 cursor-pointer text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                    <input type="checkbox" id="pay-apply-nhis" onchange="recalculatePaymentBalance()" class="w-4 h-4 rounded accent-emerald-600">
+                    <span>Apply NHIS 90% Coverage (10% Patient Co-Pay)</span>
+                </label>
+                <span id="nhis-discount-preview" class="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400"></span>
+            </div>
+
             <div>
                 <label class="block text-[10px] font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1">Amount to Collect (₦) *</label>
                 <input type="number" step="0.01" id="pay-amount" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500">
@@ -92,10 +101,12 @@
                 <div>
                     <label class="block text-[10px] font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1">Payment Method *</label>
                     <select id="pay-method" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500">
-                        <option>Cash</option>
-                        <option>POS Card</option>
-                        <option>Bank Transfer</option>
-                        <option>Insurance Scheme</option>
+                        <option value="Cash">Cash</option>
+                        <option value="POS">POS Card</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Insurance">NHIS / Insurance Scheme</option>
+                        <option value="Remita">Remita (RRR)</option>
+                        <option value="Paystack">Paystack Online</option>
                     </select>
                 </div>
                 <div>
@@ -164,11 +175,11 @@
                     <span id="rec-subtotal" class="font-bold">₦0.00</span>
                 </div>
                 <div class="flex justify-between text-emerald-600">
-                    <span>NHIS Co-pay Coverage (15%):</span>
+                    <span id="rec-discount-label">NHIS Coverage (90%):</span>
                     <span id="rec-discount" class="font-bold">-₦0.00</span>
                 </div>
                 <div class="flex justify-between font-black text-slate-900 border-t border-slate-100 pt-1 text-xs">
-                    <span>Total Amount Billed (85%):</span>
+                    <span id="rec-total-label">Net Patient Payable:</span>
                     <span id="rec-total" class="text-slate-950">₦0.00</span>
                 </div>
                 <div class="flex justify-between text-blue-600 font-bold">
@@ -273,15 +284,39 @@
                 </div>
             `).join('');
 
-            const outstanding = selectedInvoice.total_amount - selectedInvoice.discount_amount - selectedInvoice.paid_amount;
-            document.getElementById('invoice-total-balance').innerText = `₦${Number(outstanding).toLocaleString()}`;
-            document.getElementById('pay-amount').value = outstanding;
+            const nhisCheckbox = document.getElementById('pay-apply-nhis');
+            const isNisEnrollee = Boolean(
+                selectedInvoice.patient.sponsor_service_number ||
+                (selectedInvoice.patient.immigration_service_number && !String(selectedInvoice.patient.immigration_service_number).startsWith('CIV'))
+            );
+            nhisCheckbox.checked = Number(selectedInvoice.discount_amount) > 0 || isNisEnrollee;
+            nhisCheckbox.disabled = Number(selectedInvoice.discount_amount) > 0;
+            recalculatePaymentBalance();
+
             document.getElementById('pay-method').value = 'Cash';
             document.getElementById('pay-ref').value = '';
 
             document.getElementById('payment-modal').classList.remove('hidden');
         } catch (err) {
             alert('Failed to load invoice items details.');
+        }
+    }
+
+    function recalculatePaymentBalance() {
+        if (!selectedInvoice) return;
+        const total = Number(selectedInvoice.total_amount || 0);
+        const existingDiscount = Number(selectedInvoice.discount_amount || 0);
+        const paid = Number(selectedInvoice.paid_amount || 0);
+        const applyNhis = document.getElementById('pay-apply-nhis')?.checked;
+
+        const discount = existingDiscount > 0 ? existingDiscount : (applyNhis ? Number((total * 0.90).toFixed(2)) : 0);
+        const outstanding = Math.max(0, Number((total - discount - paid).toFixed(2)));
+
+        document.getElementById('invoice-total-balance').innerText = `₦${outstanding.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        document.getElementById('pay-amount').value = outstanding.toFixed(2);
+        const preview = document.getElementById('nhis-discount-preview');
+        if (preview) {
+            preview.innerText = discount > 0 ? `-₦${discount.toLocaleString()} NHIS` : 'Civilian Full Tariff';
         }
     }
 
@@ -300,7 +335,8 @@
         const payload = {
             amount: parseFloat(document.getElementById('pay-amount').value),
             payment_method: document.getElementById('pay-method').value,
-            transaction_reference: document.getElementById('pay-ref').value || null
+            transaction_reference: document.getElementById('pay-ref').value || null,
+            apply_nhis: Boolean(document.getElementById('pay-apply-nhis')?.checked)
         };
 
         try {
@@ -335,10 +371,13 @@
                 </tr>
             `).join('');
 
-            const outstanding = inv.total_amount - inv.discount_amount - inv.paid_amount;
+            const discountPct = Number(inv.total_amount) > 0 ? Math.round((Number(inv.discount_amount) / Number(inv.total_amount)) * 100) : 0;
+            const outstanding = Math.max(0, Number((inv.total_amount - inv.discount_amount - inv.paid_amount).toFixed(2)));
 
             document.getElementById('rec-subtotal').innerText = `₦${Number(inv.total_amount).toLocaleString()}`;
+            document.getElementById('rec-discount-label').innerText = discountPct > 0 ? `NHIS Coverage (${discountPct}%):` : 'NHIS / Discount:';
             document.getElementById('rec-discount').innerText = `-₦${Number(inv.discount_amount).toLocaleString()}`;
+            document.getElementById('rec-total-label').innerText = discountPct > 0 ? `Net Patient Co-Pay (${100 - discountPct}%):` : 'Total Amount Billed (100%):';
             document.getElementById('rec-total').innerText = `₦${Number(inv.total_amount - inv.discount_amount).toLocaleString()}`;
             document.getElementById('rec-paid').innerText = `₦${Number(inv.paid_amount).toLocaleString()}`;
             document.getElementById('rec-balance').innerText = `₦${Number(outstanding).toLocaleString()}`;

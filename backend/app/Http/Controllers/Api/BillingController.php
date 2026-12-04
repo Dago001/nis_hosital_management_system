@@ -35,15 +35,21 @@ class BillingController extends Controller
         }
 
         $validated = $request->validate([
-            'amount' => 'required|numeric|min:1',
-            'payment_method' => 'required|string|in:Cash,POS,Bank Transfer,Insurance',
-            'transaction_reference' => 'nullable|string'
+            'amount' => 'required|numeric|min:0.01',
+            'payment_method' => 'required|string|in:Cash,POS,Bank Transfer,Insurance,Remita,Paystack',
+            'transaction_reference' => 'nullable|string|max:120',
+            'apply_nhis' => 'nullable|boolean',
         ]);
 
         $cashier = Auth::user()->staff;
         $cashierId = $cashier ? $cashier->id : null;
 
         DB::transaction(function () use ($invoice, $validated, $cashierId) {
+            // Apply NHIS 90% coverage (10% co-payment) when requested and not yet applied
+            if (!empty($validated['apply_nhis']) && (float) $invoice->discount_amount <= 0) {
+                $invoice->discount_amount = round((float) $invoice->total_amount * 0.90, 2);
+            }
+
             // 1. Create the payment record
             Payment::create([
                 'invoice_id' => $invoice->id,
@@ -54,17 +60,17 @@ class BillingController extends Controller
             ]);
 
             // 2. Update the invoice paid amount
-            $invoice->paid_amount = (float)$invoice->paid_amount + (float)$validated['amount'];
-            
-            // Calculate final balance
-            $outstanding = (float)$invoice->total_amount - (float)$invoice->discount_amount - (float)$invoice->paid_amount;
-            
-            if ($outstanding <= 0) {
+            $invoice->paid_amount = round((float) $invoice->paid_amount + (float) $validated['amount'], 2);
+
+            // Calculate final balance (with 0.01 rounding tolerance)
+            $outstanding = round((float) $invoice->total_amount - (float) $invoice->discount_amount - (float) $invoice->paid_amount, 2);
+
+            if ($outstanding <= 0.01) {
                 $invoice->status = 'paid';
             } else {
                 $invoice->status = 'partially_paid';
             }
-            
+
             $invoice->save();
         });
 
